@@ -53,8 +53,25 @@
       for -FixServices switch => Service_<ServiceName>_YYYY-MM-DD_HHmmss.reg
       for -FixUninstall switch => Software_<ApplicationName>_YYYY-MM-DD_HHmmss.reg
 
+.PARAMETER Passthru
+    With this parameter will be returned object array without any messages in a console
+    Each element will continue Service\Program Name, Path, Type <Service\Software>, ParamName <ImagePath\UninstallString>, OriginalValue, ExpectedValue
+
+.PARAMETER Silent
+    [i] Silent parameter will work only together with Passthru parameter
+    If at least 1 Service Path or Uninstall String should be fixed script will return $true
+    Otherwise script will return $false
+
+    Example:
+        .\windows_path_enumerate.ps1 -FixUninstall -WhatIf -Passthru -Silent
+    Output:
+        $true
+    Description:
+        $true mean at least 1 service need to be fixed.
+        WhatIf switch mean that nothing was fixed, registry was only diagnosed for the vulnerability
+
 .PARAMETER Help
-    Will display how to get this help message
+    Will display this help message
 
 .PARAMETER LogName
     Parameter allow to change output file location, or disable logging setting this parameter to empty string or $null.
@@ -117,11 +134,23 @@ Description
     Script will find and displayed
 
 
+.EXAMPLE
+    # This command will return $true if at least 1 path should be fixed or $false if there nothing to fix
+    # Log will not be available
+    .\windows_path_enumerate.ps1 -FixUninstall -WhatIf -Passthru -Silent -LogName ''
+
+
+VERBOSE:
+--------
+    true
+
+
+
 .NOTES
     Name:  Windows_Path_Enumerate.PS1
-    Version: 3.4
+    Version: 3.5
     Author: Vector BCO
-    Updated: 11 Apr 2020
+    Updated: 3 May 2020
 
 .LINK
     https://github.com/VectorBCO/windows-path-enumerate/

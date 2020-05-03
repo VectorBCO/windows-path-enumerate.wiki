@@ -1,3 +1,9 @@
+##   3.5 Download link **[here](https://github.com/VectorBCO/windows-path-enumerate/tree/v3.5)**:
+###     Release notes:
+1.   Added 2 switch parameters:
+    * Passthru - will return list of the objects that should be fixed (may be needed for external integrations)
+    * Silent - will return $True if at least 1 path should be modified, or $False if there nothing to do
+
 ##   3.4 Download link **[here](https://github.com/VectorBCO/windows-path-enumerate/tree/Version-3.4)**:
 ###     Release notes:
 1.   Backup restore functionality added  
