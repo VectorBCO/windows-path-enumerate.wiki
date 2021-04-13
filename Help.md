@@ -148,9 +148,9 @@ VERBOSE:
 
 .NOTES
     Name:  Windows_Path_Enumerate.PS1
-    Version: 3.5
+    Version: 3.5.1
     Author: Vector BCO
-    Updated: 3 May 2020
+    Updated: 8 April 2021
 
 .LINK
     https://github.com/VectorBCO/windows-path-enumerate/
